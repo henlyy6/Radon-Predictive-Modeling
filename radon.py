@@ -93,7 +93,8 @@ def download_weather(start: str = "2024-10-08", end: str = "2025-03-09",
 
 
 def load_weather(path: Path = DATA / "weather_oslo_daily.csv") -> pd.DataFrame:
-    """Cached daily weather; run `download_weather().to_csv(path)` to rebuild it."""
+    """Cached daily weather. `download_weather().to_csv(path)` rebuilds it; the archive is
+    occasionally revised, so a fresh download can differ slightly in the last decimal."""
     return pd.read_csv(path, parse_dates=["date"], index_col="date")
 
 
